@@ -19,7 +19,6 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       const imageService = inject(ImagePreloadService);
       return imageService.preloadImages([
-        '/img/main_image.webp',
         '/img/main_image1.png',
         '/img/Raise_Animals.png',
         '/img/Farm_and_cultivate.png',

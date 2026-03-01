@@ -1,13 +1,15 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { ScrollService } from '../../core/services/scrollService/scroll-service';
 import { NgStyle } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { VideoPlayer } from "./video-player/video-player";
 
 @Component({
   selector: 'app-home-component',
-  imports: [NgStyle],
+  imports: [NgStyle, VideoPlayer],
   templateUrl: './home-component.html',
   styleUrl: './home-component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
   private scroll = inject(ScrollService);
@@ -28,4 +30,14 @@ export class HomeComponent implements OnInit {
       this.opacity_background_image.set(Math.max(0, 1 - y / 600));
     });
   }
+
+  showVideo = false;
+
+  openVideo() {
+    this.showVideo = true;
+  }
+
+  closeVideo = () => {
+    this.showVideo = false;
+  };
 }

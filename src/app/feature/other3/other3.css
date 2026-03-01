@@ -1,0 +1,9 @@
+:host{
+    border-top: 1px solid wheat;
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    color:wheat;
+    font-size: 0.875rem;
+}

@@ -1,5 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, signal, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RotateElement } from "../../../../core/directives/rotate-element";
 
 @Component({
@@ -8,6 +7,7 @@ import { RotateElement } from "../../../../core/directives/rotate-element";
   templateUrl: './obj-desc.html',
   styleUrl: './obj-desc.css',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ObjDesc {
   title = input<string>();

@@ -49,6 +49,9 @@ section {
     0 10px 30px rgba(0, 0, 0, 0.15),
     0 25px 60px rgba(0, 0, 0, 0.25);
   transition: all 0.5s ease-in-out;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
 }
 
 .img_container:hover {

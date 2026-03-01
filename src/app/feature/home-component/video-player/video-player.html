@@ -1,0 +1,10 @@
+<div class="overlay" (click)="close()">
+  <div class="video-container" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close()">✕</button>
+
+    <video #video controls preload="auto">
+      <source rel="preload"  [src]="videoUrl" type="video/mp4">
+    </video>
+  </div>
+</div>
+

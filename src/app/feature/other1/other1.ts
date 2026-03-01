@@ -1,14 +1,13 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   inject,
   OnDestroy,
-  OnInit,
   ViewChild,
 } from '@angular/core';
-import { ScrollService } from '../../core/services/scrollService/scroll-service';
-import { Subscription } from 'rxjs';
 import { Objectives } from './objectives/objectives';
 
 @Component({
@@ -16,6 +15,7 @@ import { Objectives } from './objectives/objectives';
   imports: [Objectives],
   templateUrl: './other1.html',
   styleUrl: './other1.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Other1 implements AfterViewInit, OnDestroy {
   @ViewChild('headingRef') headingRef!: ElementRef;
@@ -24,12 +24,15 @@ export class Other1 implements AfterViewInit, OnDestroy {
 
   private observer!: IntersectionObserver;
 
+  private cd = inject(ChangeDetectorRef);
+
   ngAfterViewInit() {
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.target === this.headingRef.nativeElement) {
             this.headingVisible = entry.isIntersecting;
+            this.cd.markForCheck();
           }
         });
       },

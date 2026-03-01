@@ -10,7 +10,7 @@ export class RotateElement {
     private el: ElementRef,
     private renderer: Renderer2,
   ) {
-    this.renderer.setStyle(this.el.nativeElement, 'transition', 'transform 0.6s ease');
+    this.renderer.setStyle(this.el.nativeElement, 'transition', 'transform 1s ease');
 
     this.renderer.setStyle(this.el.nativeElement, 'display', 'inline-block');
   }

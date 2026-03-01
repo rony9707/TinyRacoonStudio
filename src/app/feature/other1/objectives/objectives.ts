@@ -1,12 +1,10 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
-  inject,
   OnDestroy,
-  OnInit,
   QueryList,
-  ViewChild,
   ViewChildren,
 } from '@angular/core';
 import { ObjDesc } from "./obj-desc/obj-desc";
@@ -16,6 +14,7 @@ import { ObjDesc } from "./obj-desc/obj-desc";
   imports: [ObjDesc],
   templateUrl: './objectives.html',
   styleUrl: './objectives.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Objectives implements AfterViewInit, OnDestroy {
   @ViewChildren('reveal') revealElements!: QueryList<ElementRef>;

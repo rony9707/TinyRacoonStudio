@@ -2,10 +2,9 @@
   background-color: var(--site-background-color);
   padding: 10px;
   width: 80%;
-  overflow: hidden;
 }
 
-section{
+section {
   margin: 150px 0 150px 0;
 }
 
@@ -45,5 +44,10 @@ section{
 @media screen and (max-width: 768px) {
   :host {
     width: 100%;
+    overflow-x: hidden;
+  }
+
+  section {
+    margin: 90px 0 90px 0;
   }
 }
